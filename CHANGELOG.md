@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/polyai/adk-extension/compare/v1.2.2...v1.3.0) (2026-12-17)
+
+### Features
+
+* Add {{fn:}}/{{ft:}}/{{attr:}} YAML language support ([#23](https://github.com/polyai/adk-extension/issues/23)) ([f7bdedf](https://github.com/polyai/adk-extension/commit/f7bdedfb9c2df695007d361eb63ca6018b5ecafd))
+
 ## [1.2.2](https://github.com/polyai/adk-extension/compare/v1.2.1...v1.2.2) (2026-06-12)
 
 ### Bug Fixes
