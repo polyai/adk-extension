@@ -127,3 +127,9 @@ jobs:
             ### Valid Types
             `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `ci`, `build`
           edit-mode: replace
+
+      - name: Fail on invalid PR title
+        if: steps.check.outputs.valid == 'false'
+        run: |
+          echo "::error::PR title must follow Conventional Commits: <type>(<optional scope>): <description>"
+          exit 1
