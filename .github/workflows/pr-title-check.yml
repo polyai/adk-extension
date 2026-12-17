@@ -1,8 +1,5 @@
 name: PR Title Check
 
-# pull_request, not pull_request_target: GitHub blocks pull_request_target on public repos by
-# default, and this job needs no secrets. On fork PRs the token is read-only, so the comment
-# steps may fail there without failing the check.
 on:
   pull_request:
     types: [opened, edited, reopened, synchronize]
