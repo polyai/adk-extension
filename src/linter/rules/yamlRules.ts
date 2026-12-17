@@ -303,7 +303,7 @@ function checkStepFile(lines: string[], text: string, filePath: string, options?
 	return diagnostics;
 }
 
-/** Agent Studio's topic editor and `ad validate` both cap example_queries at 20. */
+/** Dialog Studio's topic editor and `ad validate` both cap example_queries at 20. */
 const MAX_EXAMPLE_QUERIES = 20;
 
 /**
@@ -319,7 +319,7 @@ function checkTopicFile(lines: string[], text: string): YamlDiagnostic[] {
 			return diagnostics;
 		}
 		
-		// Check example_queries count (Agent Studio and the ADK allow at most 20)
+		// Check example_queries count (Dialog Studio and the ADK allow at most 20)
 		if (topic.example_queries && Array.isArray(topic.example_queries)) {
 			if (topic.example_queries.length > MAX_EXAMPLE_QUERIES) {
 				const exampleLine = findYamlKeyLine(lines, 'example_queries');
@@ -327,7 +327,7 @@ function checkTopicFile(lines: string[], text: string): YamlDiagnostic[] {
 					line: exampleLine !== -1 ? exampleLine : 0,
 					startChar: 0,
 					endChar: lines[exampleLine !== -1 ? exampleLine : 0]?.length || 0,
-					message: `Agent Studio allows at most ${MAX_EXAMPLE_QUERIES} example_queries per topic. Found ${topic.example_queries.length}. Use diverse phrasings rather than tiny variations.`,
+					message: `Dialog Studio allows at most ${MAX_EXAMPLE_QUERIES} example_queries per topic. Found ${topic.example_queries.length}. Use diverse phrasings rather than tiny variations.`,
 					severity: 'warning',
 					code: 'too-many-example-queries'
 				});
