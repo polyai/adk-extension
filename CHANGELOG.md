@@ -1,3 +1,9 @@
+## [1.3.1](https://github.com/polyai/adk-extension/compare/v1.3.0...v1.3.1) (2026-12-17)
+
+### Bug Fixes
+
+* flag topics over 20 example_queries, the limit Dialog Studio allows ([#26](https://github.com/polyai/adk-extension/issues/26)) ([52d12e8](https://github.com/polyai/adk-extension/commit/52d12e8aa0b9d11b47d9b785110452776de517d2))
+
 ## [1.3.0](https://github.com/polyai/adk-extension/compare/v1.2.2...v1.3.0) (2026-12-17)
 
 ### Features
