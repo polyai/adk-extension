@@ -1216,33 +1216,23 @@ prompt: "Hello"
 	});
 
 	suite('topic file rules', () => {
-		test('should flag too many example queries', () => {
+		test('should flag more than 20 example queries', () => {
+			const queries = Array.from({ length: 21 }, (_, i) => `  - "query ${i + 1}"`).join('\n');
 			const yaml = `
 name: "test_topic"
 example_queries:
-  - "query 1"
-  - "query 2"
-  - "query 3"
-  - "query 4"
-  - "query 5"
-  - "query 6"
-  - "query 7"
-  - "query 8"
-  - "query 9"
-  - "query 10"
-  - "query 11"
+${queries}
 `;
 			const diagnostics = checkYamlFile(yaml, '/project/topics/test_topic.yaml');
 			assert.ok(hasRule(diagnostics, 'too-many-example-queries'));
 		});
 
-		test('should not flag 10 or fewer example queries', () => {
+		test('should not flag 20 or fewer example queries', () => {
+			const queries = Array.from({ length: 20 }, (_, i) => `  - "query ${i + 1}"`).join('\n');
 			const yaml = `
 name: "test_topic"
 example_queries:
-  - "query 1"
-  - "query 2"
-  - "query 3"
+${queries}
 `;
 			const diagnostics = checkYamlFile(yaml, '/project/topics/test_topic.yaml');
 			assert.ok(!hasRule(diagnostics, 'too-many-example-queries'));
