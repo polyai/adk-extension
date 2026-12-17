@@ -56,7 +56,7 @@ Rules applied to topic files in `topics/`.
 
 | Rule Code | Severity | Description |
 |-----------|----------|-------------|
-| `too-many-example-queries` | Info | Topics should have at most 10 `example_queries`; use diverse phrasings |
+| `too-many-example-queries` | Warning | Topics can have at most 20 `example_queries` (Agent Studio's limit); use diverse phrasings |
 | `functions-outside-actions` | Warning | Function references (`{{fn:...}}` or `{{ft:...}}`) should only be in `actions` field, not `content` |
 | `variables-outside-actions` | Warning | State variables (`$variable`) should only be in `actions` field, not `content` |
 | `output-oriented-prompt` | Warning | Avoid `"Say: '...'"` patterns; use instructional prompts for multilingual support |
