@@ -1,7 +1,10 @@
 name: PR Title Check
 
+# pull_request, not pull_request_target: GitHub blocks pull_request_target on public repos by
+# default, and this job needs no secrets. On fork PRs the token is read-only, so the comment
+# steps may fail there without failing the check.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, reopened, synchronize]
 
 jobs:
@@ -12,8 +15,9 @@ jobs:
     steps:
       - name: Check PR title format
         id: check
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
-          PR_TITLE="${{ github.event.pull_request.title }}"
           echo "PR Title: $PR_TITLE"
           
           # Check for conventional commit format
@@ -47,6 +51,7 @@ jobs:
           fi
 
       - name: Find existing comment
+        continue-on-error: true
         uses: peter-evans/find-comment@v3
         id: find-comment
         with:
@@ -55,6 +60,7 @@ jobs:
           body-includes: '<!-- pr-title-check -->'
 
       - name: Comment on valid PR title (will release)
+        continue-on-error: true
         if: steps.check.outputs.valid == 'true' && steps.check.outputs.release_type != 'none'
         uses: peter-evans/create-or-update-comment@v4
         with:
@@ -74,6 +80,7 @@ jobs:
           edit-mode: replace
 
       - name: Comment on valid PR title (no release)
+        continue-on-error: true
         if: steps.check.outputs.valid == 'true' && steps.check.outputs.release_type == 'none'
         uses: peter-evans/create-or-update-comment@v4
         with:
@@ -93,6 +100,7 @@ jobs:
           edit-mode: replace
 
       - name: Comment on invalid PR title
+        continue-on-error: true
         if: steps.check.outputs.valid == 'false'
         uses: peter-evans/create-or-update-comment@v4
         with:
