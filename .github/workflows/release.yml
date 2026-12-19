@@ -9,6 +9,9 @@ on:
 jobs:
   release:
     runs-on: ubuntu-latest
+    # Secrets live in the main-only `release` environment (SEC-2082), so no
+    # other branch, PR or fork run can read them.
+    environment: release
     permissions:
       contents: write
       issues: write
